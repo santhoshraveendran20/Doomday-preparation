@@ -7,6 +7,7 @@ import { useTheme, THEMES } from "../../../Themecontext";
 import { useWatchProgress } from "../../common/WatchProgress";
 import { movies } from "../../common/mockdata";
 import ScrollProgress from "../../Animations/ScrollProgress";
+import AccountMenu from "./AccountMenu";
 import "./topbar.css";
 
 function Topbar() {
@@ -71,6 +72,8 @@ function Topbar() {
             </button>
           ))}
         </div>
+
+        <AccountMenu />
       </div>
 
       <ScrollProgress />

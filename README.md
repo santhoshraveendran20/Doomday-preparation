@@ -11,13 +11,29 @@ npm run build     # production build in dist/
 npm run lint
 ```
 
+## Login
+
+The app opens on a sign-in page. Initial account:
+
+| Username | Password |
+|---|---|
+| `santhosh` | `Admin@123` |
+
+- **Keep me signed in** keeps you logged in for 7 days; untick it and the session ends when the tab closes (or after 12 hours).
+- Change the password from the account menu (top-right) → **Change password**. The new password is saved in this browser only.
+- 5 wrong passwords in a row lock the form for 30 seconds.
+- Forgot a changed password? Clear this site's data in the browser to go back to the initial one.
+
+Login is front-end only (there is no server), so it keeps casual visitors out but is not real security. Settings live in `src/Components/Auth/authConfig.js`.
+
 ## Where things are
 
 | What | Where |
 |---|---|
 | All content (movies, cast, storylines, tree, heroes, images) | `src/Components/common/mockdata.js` |
 | Image URL helper (TMDB CDN) | `src/Components/common/images.js` |
-| Pages | `src/Components/Pages/{Dashboard,Syllabus,Heroes,Doomsday}` |
+| Pages | `src/Components/Pages/{Dashboard,Syllabus,Heroes,Doomsday,Login}` |
+| Login / session / route guards | `src/Components/Auth/` |
 | Scroll animations (GSAP + ScrollTrigger) | `src/Components/Animations/` |
 | Themes: Iconic / Retro / Neon | `src/index.css` |
 

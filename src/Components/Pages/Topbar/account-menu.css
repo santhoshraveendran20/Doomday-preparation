@@ -1,0 +1,206 @@
+/* Account button + dropdown in the top bar, and the change-password modal. */
+
+.account {
+  position: relative;
+}
+
+.account__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--xxsmall);
+  height: 40px;
+  padding: 0 10px 0 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color var(--speed-fast) ease;
+}
+
+.account__trigger:hover,
+.account__trigger[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+
+.account__avatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-family: var(--font-display);
+  font-size: var(--normal);
+  line-height: 1;
+}
+
+.account__name {
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: var(--default);
+  color: var(--text);
+}
+
+.account__chevron {
+  color: var(--text-muted);
+  transition: transform var(--speed-fast) ease;
+}
+
+.account__trigger[aria-expanded="true"] .account__chevron {
+  transform: rotate(180deg);
+}
+
+.account__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 40;
+  min-width: 220px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  transform-origin: top right;
+  animation: account-pop var(--speed-fast) var(--ease-out);
+}
+
+.account__menu-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px 10px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.account__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  text-align: left;
+  font-size: var(--default);
+  cursor: pointer;
+}
+
+.account__item:hover,
+.account__item:focus-visible {
+  background: var(--surface-2);
+}
+
+.account__item--danger {
+  color: var(--accent);
+}
+
+@keyframes account-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (max-width: 520px) {
+  .account__name,
+  .account__chevron {
+    display: none;
+  }
+
+  .account__trigger {
+    padding: 0 4px;
+  }
+}
+
+/* ---------- change-password modal ---------- */
+
+.pw-modal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--large);
+  padding: var(--large-24);
+}
+
+.pw-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pw-modal__title {
+  font-size: var(--large-2);
+}
+
+.pw-modal__close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.pw-modal__close:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.pw-modal__error {
+  padding: var(--default);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+.pw-modal__rules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px var(--default);
+  list-style: none;
+  color: var(--text-faint);
+  font-size: var(--default);
+}
+
+.pw-modal__rules li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pw-modal__rules .pw-modal__rule--ok {
+  color: var(--text);
+}
+
+.pw-modal__rule--ok svg {
+  color: var(--accent-2);
+}
+
+html[data-theme="Retro"] .pw-modal__rule--ok svg {
+  color: var(--accent-3);
+}
+
+.pw-modal__dot {
+  width: 6px;
+  height: 6px;
+  margin: 0 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pw-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--xxsmall);
+}

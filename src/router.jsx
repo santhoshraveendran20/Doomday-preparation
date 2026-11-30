@@ -11,6 +11,8 @@ import Syllabus from "./Components/Pages/Syllabus/Syllabus";
 import Heroes from "./Components/Pages/Heroes/Heroes";
 import Doomsday from "./Components/Pages/Doomsday/Doomsday";
 import NotFound from "./Components/Pages/ErrorPages/NotFound/NotFound";
+import Login from "./Components/Pages/Login/Login";
+import { RequireAuth, GuestOnly } from "./Components/Auth/RouteGuards";
 
 const DashBoardRouter = [
   {
@@ -87,9 +89,20 @@ export const router = createBrowserRouter(
     {
       element: <RootRoute />,
       errorElement: <ErrorBoundary />,
-      children: concat(DashBoardRouter, SyllabusRouter, HeroesRouter, DoomsdayRouter, [
-        { path: "*", element: <NotFound /> },
-      ]),
+      children: [
+        // Public: only reachable while signed out.
+        {
+          element: <GuestOnly />,
+          children: [{ path: "/login", element: <Login /> }],
+        },
+        // Private: everything else needs a signed-in user.
+        {
+          element: <RequireAuth />,
+          children: concat(DashBoardRouter, SyllabusRouter, HeroesRouter, DoomsdayRouter, [
+            { path: "*", element: <NotFound /> },
+          ]),
+        },
+      ],
     },
   ],
   { basename: "/" },
