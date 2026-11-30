@@ -1,4 +1,4 @@
-import { LayoutDashboard, ListTree, Users, Skull } from "lucide-react";
+import { LayoutDashboard, ListTree, Users, Skull, Trophy } from "lucide-react";
 
 export const SidebarData = [
   {
@@ -28,5 +28,12 @@ export const SidebarData = [
     icon: Skull,
     link: "/doomsday",
     caption: "The final exam",
+  },
+  {
+    navItem: "Leaderboard",
+    id: "leaderboard",
+    icon: Trophy,
+    link: "/leaderboard",
+    caption: "Who's watched the most",
   },
 ];

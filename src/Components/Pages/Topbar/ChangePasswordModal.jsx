@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Modal } from "reactstrap";
 import toast from "react-hot-toast";
-import { Check, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useAuth } from "../../Auth/AuthContext";
-import { PASSWORD_RULES } from "../../Auth/authConfig";
+import { PasswordRules } from "../Login/AuthFields";
 
 const EMPTY = { currentPassword: "", newPassword: "", confirmPassword: "" };
 
@@ -124,23 +124,7 @@ function ChangePasswordModal({ isOpen, onClose }) {
           </div>
         ))}
 
-        <ul
-          className="pw-modal__rules"
-          aria-label="Password requirements"
-        >
-          {PASSWORD_RULES.map((rule) => {
-            const passed = rule.test(values.newPassword);
-            return (
-              <li
-                key={rule.id}
-                className={passed ? "pw-modal__rule--ok" : ""}
-              >
-                {passed ? <Check size={14} /> : <span className="pw-modal__dot" />}
-                {rule.label}
-              </li>
-            );
-          })}
-        </ul>
+        <PasswordRules value={values.newPassword} />
 
         <div className="pw-modal__actions">
           <button

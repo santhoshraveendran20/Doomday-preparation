@@ -164,41 +164,6 @@
   background: var(--accent-soft);
 }
 
-.pw-modal__rules {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px var(--default);
-  list-style: none;
-  color: var(--text-faint);
-  font-size: var(--default);
-}
-
-.pw-modal__rules li {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.pw-modal__rules .pw-modal__rule--ok {
-  color: var(--text);
-}
-
-.pw-modal__rule--ok svg {
-  color: var(--accent-2);
-}
-
-html[data-theme="Retro"] .pw-modal__rule--ok svg {
-  color: var(--accent-3);
-}
-
-.pw-modal__dot {
-  width: 6px;
-  height: 6px;
-  margin: 0 4px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
 .pw-modal__actions {
   display: flex;
   justify-content: flex-end;

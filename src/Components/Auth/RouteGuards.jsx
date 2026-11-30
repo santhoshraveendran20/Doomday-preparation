@@ -22,7 +22,7 @@ export function RequireAuth() {
   return <Outlet />;
 }
 
-/* Wrap /login with <GuestOnly /> so signed-in users skip straight to the app. */
+/* Wrap /login and /signup with <GuestOnly /> so signed-in users skip straight to the app. */
 export function GuestOnly() {
   const { isAuthenticated } = useAuth();
   const location = useLocation();
@@ -38,10 +38,10 @@ export function GuestOnly() {
   return <Outlet />;
 }
 
-// Only ever send people to a path inside this app, never back to /login.
+// Only ever send people to a path inside this app, never back to /login or /signup.
 export function safeRedirect(from) {
   const path = from?.pathname;
-  if (typeof path !== "string" || !path.startsWith("/") || path.startsWith("//") || path === "/login") {
+  if (typeof path !== "string" || !path.startsWith("/") || path.startsWith("//") || path === "/login" || path === "/signup") {
     return "/";
   }
   return `${path}${from.search || ""}${from.hash || ""}`;

@@ -12,6 +12,8 @@ import Heroes from "./Components/Pages/Heroes/Heroes";
 import Doomsday from "./Components/Pages/Doomsday/Doomsday";
 import NotFound from "./Components/Pages/ErrorPages/NotFound/NotFound";
 import Login from "./Components/Pages/Login/Login";
+import Signup from "./Components/Pages/Login/Signup";
+import Leaderboard from "./Components/Pages/Leaderboard/Leaderboard";
 import { RequireAuth, GuestOnly } from "./Components/Auth/RouteGuards";
 
 const DashBoardRouter = [
@@ -74,6 +76,21 @@ const DoomsdayRouter = [
   },
 ];
 
+const LeaderboardRouter = [
+  {
+    path: "/leaderboard",
+    handle: {
+      crumb: () => (
+        <NavLink to="/leaderboard" className="breadcrumb-link">
+          Leaderboard
+        </NavLink>
+      ),
+      activeMenuId: "leaderboard",
+    },
+    children: [{ index: true, element: <Leaderboard /> }],
+  },
+];
+
 // The root route only restores scroll position between pages.
 function RootRoute() {
   return (
@@ -93,12 +110,15 @@ export const router = createBrowserRouter(
         // Public: only reachable while signed out.
         {
           element: <GuestOnly />,
-          children: [{ path: "/login", element: <Login /> }],
+          children: [
+            { path: "/login", element: <Login /> },
+            { path: "/signup", element: <Signup /> },
+          ],
         },
         // Private: everything else needs a signed-in user.
         {
           element: <RequireAuth />,
-          children: concat(DashBoardRouter, SyllabusRouter, HeroesRouter, DoomsdayRouter, [
+          children: concat(DashBoardRouter, SyllabusRouter, HeroesRouter, DoomsdayRouter, LeaderboardRouter, [
             { path: "*", element: <NotFound /> },
           ]),
         },

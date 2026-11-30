@@ -1,61 +1,65 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { useAuth } from "../Auth/AuthContext";
+import { readWatched, writeWatched } from "../Auth/userStore";
 
 /*
- * Which titles the viewer has ticked off. Lives in a context (mounted in
- * main.jsx) so the tree, the flow, the detail drawer and the dashboard all
- * read the same ticks. Saved to localStorage so it survives a reload.
+ * Which titles the signed-in viewer has ticked off. Lives in a context
+ * (mounted in main.jsx, inside AuthProvider) so the tree, the flow, the detail
+ * drawer, the dashboard and the leaderboard all read the same ticks.
+ *
+ * Each account has its own progress in localStorage. A tick stores the time
+ * it was made, so the leaderboard can break ties by who got there first.
  */
-const STORAGE_KEY = "doomsday-watched";
 const WatchProgressContext = createContext(null);
 
-function loadWatched() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-      return {};
-    }
-    const parsed = JSON.parse(raw);
-    if (parsed && typeof parsed === "object") {
-      return parsed;
-    }
-    return {};
-  } catch {
-    return {};
-  }
-}
-
 export function WatchProgressProvider({ children }) {
-  const [watched, setWatched] = useState(loadWatched);
+  const { user } = useAuth();
+  const owner = user?.username || null;
+
+  const [progress, setProgress] = useState(() => ({
+    owner,
+    watched: owner ? readWatched(owner) : {},
+  }));
+
+  // Switched account (sign in / out): load that account's ticks.
+  if (progress.owner !== owner) {
+    setProgress({ owner, watched: owner ? readWatched(owner) : {} });
+  }
+
+  const { watched } = progress;
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(watched));
-    } catch {
-      // ignore — progress just won't persist
+    if (progress.owner) {
+      writeWatched(progress.owner, progress.watched);
     }
-  }, [watched]);
+  }, [progress]);
 
   const value = useMemo(() => {
+    const update = (change) => {
+      setProgress((previous) => ({ ...previous, watched: change(previous.watched) }));
+    };
+
     const isWatched = (id) => Boolean(watched[id]);
 
     const toggleWatched = (id) => {
-      setWatched((previous) => {
+      update((previous) => {
         const next = { ...previous };
         if (next[id]) {
           delete next[id];
         } else {
-          next[id] = true;
+          next[id] = Date.now();
         }
         return next;
       });
     };
 
     const setManyWatched = (ids, isOn) => {
-      setWatched((previous) => {
+      update((previous) => {
         const next = { ...previous };
+        const now = Date.now();
         ids.forEach((id) => {
           if (isOn) {
-            next[id] = true;
+            next[id] = next[id] || now;
           } else {
             delete next[id];
           }
@@ -65,7 +69,7 @@ export function WatchProgressProvider({ children }) {
     };
 
     const resetWatched = () => {
-      setWatched({});
+      update(() => ({}));
     };
 
     return {

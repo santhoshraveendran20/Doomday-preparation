@@ -318,6 +318,100 @@ html[data-theme="Retro"] .login__hint {
   text-align: center;
 }
 
+/* ---------- sign in / create account tabs ---------- */
+
+.login__tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: var(--large-24);
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+html[data-theme] .login__tab {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  border-radius: var(--radius);
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: var(--default);
+  color: var(--text-muted);
+  transition: background-color var(--speed-fast) ease, color var(--speed-fast) ease;
+}
+
+html[data-theme] .login__tab:hover {
+  color: var(--text);
+}
+
+html[data-theme] .login__tab--active,
+html[data-theme] .login__tab--active:hover {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.login__switch {
+  margin-top: var(--large);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+html[data-theme] .login__switch a {
+  color: var(--accent);
+  font-weight: var(--font-semibold);
+}
+
+html[data-theme] .login__switch a:hover {
+  text-decoration: underline;
+}
+
+.login__help {
+  color: var(--text-faint);
+  font-size: var(--small);
+}
+
+/* ---------- password rules checklist (sign-up + change password) ---------- */
+
+.pw-rules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px var(--default);
+  margin-top: calc(var(--xxsmall) * -1);
+  list-style: none;
+  color: var(--text-faint);
+  font-size: var(--default);
+}
+
+.pw-rules li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pw-rules .pw-rules__ok {
+  color: var(--text);
+}
+
+.pw-rules__ok svg {
+  color: var(--accent-2);
+}
+
+html[data-theme="Retro"] .pw-rules__ok svg {
+  color: var(--accent-3);
+}
+
+.pw-rules__dot {
+  width: 6px;
+  height: 6px;
+  margin: 0 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
 /* ---------- motion ---------- */
 
 @keyframes login-rise {
@@ -374,6 +468,10 @@ html[data-theme="Retro"] .login__hint {
 }
 
 @media (max-width: 520px) {
+  .pw-rules {
+    grid-template-columns: 1fr;
+  }
+
   .login__card {
     padding: var(--large-32) var(--large);
   }

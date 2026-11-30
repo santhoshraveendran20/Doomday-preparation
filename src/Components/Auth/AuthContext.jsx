@@ -1,17 +1,23 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import {
-  CREDENTIALS_KEY,
-  DEFAULT_PASSWORD_HASH,
-  DEFAULT_USERNAME,
-  GUARD_KEY,
+  GUARD_KEY_PREFIX,
   LOCKOUT_MS,
   MAX_ATTEMPTS,
-  PASSWORD_RULES,
   REMEMBER_ME_MS,
   SESSION_KEY,
   SESSION_ONLY_MS,
-  hashPassword,
+  firstFailedPasswordRule,
 } from "./authConfig";
+import {
+  createUser,
+  findUser,
+  normalizeUsername,
+  readJson,
+  removeKey,
+  setPassword,
+  verifyPassword,
+  writeJson,
+} from "./userStore";
 
 /*
  * Who is signed in. Mounted in main.jsx so every page (and the router guard)
@@ -20,51 +26,20 @@ import {
  * - "Remember me" keeps the session in localStorage for 7 days.
  * - Otherwise it lives in sessionStorage and ends when the tab is closed.
  * - Signing out in one tab signs out every open tab.
- * - Wrong passwords are counted; too many locks the form for a short while.
+ * - Wrong passwords are counted per username; too many locks that username
+ *   for a short while.
  */
 const AuthContext = createContext(null);
 
-/* ---------- storage helpers (storage can throw in private windows) ---------- */
-
-function readJson(storage, key) {
-  try {
-    const raw = storage.getItem(key);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-}
-
-function writeJson(storage, key, value) {
-  try {
-    storage.setItem(key, JSON.stringify(value));
-  } catch {
-    // ignore — the value just won't persist
-  }
-}
-
-function removeKey(storage, key) {
-  try {
-    storage.removeItem(key);
-  } catch {
-    // ignore
-  }
-}
-
-function getCredentials() {
-  const saved = readJson(localStorage, CREDENTIALS_KEY);
-  if (saved && typeof saved.username === "string" && typeof saved.passwordHash === "string") {
-    return saved;
-  }
-  return { username: DEFAULT_USERNAME, passwordHash: DEFAULT_PASSWORD_HASH };
-}
+/* ---------- session ---------- */
 
 function isValidSession(session) {
   return Boolean(
     session &&
       typeof session.username === "string" &&
       typeof session.expiresAt === "number" &&
-      session.expiresAt > Date.now(),
+      session.expiresAt > Date.now() &&
+      findUser(session.username),
   );
 }
 
@@ -77,9 +52,8 @@ function loadSession() {
   if (isValidSession(fromSession)) {
     return fromSession;
   }
-  // Expired or broken — tidy up.
-  removeKey(localStorage, SESSION_KEY);
-  removeKey(sessionStorage, SESSION_KEY);
+  // Expired, broken or the account is gone — tidy up.
+  clearSession();
   return null;
 }
 
@@ -94,34 +68,53 @@ function randomToken() {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-/* ---------- brute-force guard ---------- */
+function startSession(username, remember) {
+  clearSession();
+  const now = Date.now();
+  const session = {
+    username,
+    token: randomToken(),
+    remember: Boolean(remember),
+    issuedAt: now,
+    expiresAt: now + (remember ? REMEMBER_ME_MS : SESSION_ONLY_MS),
+  };
+  writeJson(remember ? localStorage : sessionStorage, SESSION_KEY, session);
+  return session;
+}
 
-function readGuard() {
-  const guard = readJson(localStorage, GUARD_KEY);
+/* ---------- brute-force guard (per username) ---------- */
+
+const guardKey = (username) => `${GUARD_KEY_PREFIX}${normalizeUsername(username)}`;
+
+function readGuard(username) {
+  const guard = readJson(localStorage, guardKey(username));
   if (guard && typeof guard.failures === "number") {
     return { failures: guard.failures, lockedUntil: guard.lockedUntil || 0 };
   }
   return { failures: 0, lockedUntil: 0 };
 }
 
-export function getLockRemainingMs() {
-  return Math.max(0, readGuard().lockedUntil - Date.now());
+export function getLockRemainingMs(username) {
+  if (!normalizeUsername(username)) {
+    return 0;
+  }
+  return Math.max(0, readGuard(username).lockedUntil - Date.now());
 }
 
-function recordFailure() {
-  const guard = readGuard();
+function recordFailure(username) {
+  const guard = readGuard(username);
   // A finished lockout starts a fresh round of attempts.
   const failures = guard.lockedUntil && guard.lockedUntil <= Date.now() ? 1 : guard.failures + 1;
   const next =
     failures >= MAX_ATTEMPTS
       ? { failures: 0, lockedUntil: Date.now() + LOCKOUT_MS }
       : { failures, lockedUntil: 0 };
-  writeJson(localStorage, GUARD_KEY, next);
+  writeJson(localStorage, guardKey(username), next);
   return next;
 }
 
-function resetGuard() {
-  removeKey(localStorage, GUARD_KEY);
+function resetGuard(username) {
+  removeKey(localStorage, guardKey(username));
 }
 
 /* ---------- provider ---------- */
@@ -160,39 +153,38 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = useCallback(({ username, password, remember }) => {
-    const lockMs = getLockRemainingMs();
+    const name = normalizeUsername(username);
+    const lockMs = getLockRemainingMs(name);
     if (lockMs > 0) {
       return { ok: false, reason: "locked", lockMs };
     }
 
-    const credentials = getCredentials();
-    const typedName = username.trim().toLowerCase();
-    const matches =
-      typedName === credentials.username.toLowerCase() &&
-      hashPassword(typedName, password) === credentials.passwordHash;
-
-    if (!matches) {
-      const guard = recordFailure();
+    if (!verifyPassword(name, password)) {
+      const guard = recordFailure(name);
       if (guard.lockedUntil) {
         return { ok: false, reason: "locked", lockMs: guard.lockedUntil - Date.now() };
       }
       return { ok: false, reason: "invalid", attemptsLeft: MAX_ATTEMPTS - guard.failures };
     }
 
-    resetGuard();
-    clearSession();
-    const now = Date.now();
-    const next = {
-      username: credentials.username,
-      token: randomToken(),
-      remember: Boolean(remember),
-      issuedAt: now,
-      expiresAt: now + (remember ? REMEMBER_ME_MS : SESSION_ONLY_MS),
-    };
-    writeJson(remember ? localStorage : sessionStorage, SESSION_KEY, next);
-    setSession(next);
+    resetGuard(name);
+    setSession(startSession(name, remember));
     setEndReason(null);
     return { ok: true };
+  }, []);
+
+  const register = useCallback(({ username, password, remember }) => {
+    const failedRule = firstFailedPasswordRule(password);
+    if (failedRule) {
+      return { ok: false, field: "password", error: `Password needs: ${failedRule.label.toLowerCase()}.` };
+    }
+    const result = createUser({ username, password });
+    if (!result.ok) {
+      return result;
+    }
+    setSession(startSession(result.user.username, remember));
+    setEndReason(null);
+    return { ok: true, username: result.user.username };
   }, []);
 
   const changePassword = useCallback(
@@ -200,22 +192,17 @@ export function AuthProvider({ children }) {
       if (!session) {
         return { ok: false, error: "You are signed out. Sign in again first." };
       }
-      const credentials = getCredentials();
-      if (hashPassword(credentials.username, currentPassword) !== credentials.passwordHash) {
+      if (!verifyPassword(session.username, currentPassword)) {
         return { ok: false, field: "currentPassword", error: "Current password is incorrect." };
       }
-      const failedRule = PASSWORD_RULES.find((rule) => !rule.test(newPassword));
+      const failedRule = firstFailedPasswordRule(newPassword);
       if (failedRule) {
         return { ok: false, field: "newPassword", error: `New password needs: ${failedRule.label.toLowerCase()}.` };
       }
       if (newPassword === currentPassword) {
         return { ok: false, field: "newPassword", error: "New password must be different from the current one." };
       }
-      writeJson(localStorage, CREDENTIALS_KEY, {
-        username: credentials.username,
-        passwordHash: hashPassword(credentials.username, newPassword),
-        updatedAt: Date.now(),
-      });
+      setPassword(session.username, newPassword);
       return { ok: true };
     },
     [session],
@@ -228,10 +215,11 @@ export function AuthProvider({ children }) {
       session,
       endReason,
       login,
+      register,
       logout,
       changePassword,
     }),
-    [session, endReason, login, logout, changePassword],
+    [session, endReason, login, register, logout, changePassword],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
