@@ -1,0 +1,39 @@
+.priority-chip,
+.type-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 var(--xxsmall);
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-family: var(--font-label);
+  font-size: var(--small);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.priority-chip--essential {
+  background: var(--essential-chip-bg);
+  border-color: var(--essential-chip-border);
+  color: var(--essential-chip-text);
+}
+
+.priority-chip--recommended {
+  background: var(--recommended-chip-bg);
+  border-color: var(--recommended-chip-border);
+  color: var(--recommended-chip-text);
+}
+
+.priority-chip--optional {
+  background: var(--optional-chip-bg);
+  border-color: var(--optional-chip-border);
+  color: var(--optional-chip-text);
+}
+
+.type-chip {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text-muted);
+}

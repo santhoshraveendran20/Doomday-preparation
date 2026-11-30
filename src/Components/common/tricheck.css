@@ -1,0 +1,93 @@
+.tri-check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--xxsmall);
+  margin: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  --tri-size: 22px;
+}
+
+.tri-check--large {
+  --tri-size: 26px;
+}
+
+/* The real input covers the whole label, so any click toggles it. */
+.tri-check__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.tri-check__box {
+  display: grid;
+  place-items: center;
+  width: var(--tri-size);
+  height: var(--tri-size);
+  flex-shrink: 0;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--check-bg);
+  color: var(--text-on-accent);
+  transition:
+    background-color var(--speed-fast) ease,
+    border-color var(--speed-fast) ease,
+    transform var(--speed-fast) var(--ease-out);
+  pointer-events: none;
+}
+
+.tri-check__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: var(--default);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.tri-check__icon {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: scale(0.4) rotate(-20deg);
+  transition:
+    opacity var(--speed-fast) ease,
+    transform var(--speed) var(--ease-out);
+}
+
+.tri-check:hover .tri-check__box {
+  border-color: var(--accent);
+}
+
+.tri-check__input:focus-visible + .tri-check__box {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+.tri-check__input:checked + .tri-check__box,
+.tri-check__input:indeterminate + .tri-check__box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.tri-check__input:checked + .tri-check__box {
+  transform: scale(1.06);
+}
+
+.tri-check__input:checked + .tri-check__box .tri-check__icon--check,
+.tri-check__input:indeterminate + .tri-check__box .tri-check__icon--minus {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.tri-check__input:checked ~ .tri-check__text {
+  color: var(--text);
+}

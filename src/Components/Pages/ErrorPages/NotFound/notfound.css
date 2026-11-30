@@ -1,0 +1,5 @@
+.notfound-container {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--xl-40) var(--page-gutter);
+}

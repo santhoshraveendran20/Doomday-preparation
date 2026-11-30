@@ -1,0 +1,252 @@
+@import url("./Components/Pages/root.css");
+
+/* ------------------------------------------------------------------
+ * Themes — the three Gallery Edition looks. Every variable is defined
+ * in all three blocks with the same name.
+ * ------------------------------------------------------------------ */
+
+/* ICONIC — team iconography and bold condensed type, no artwork tricks */
+:root[data-theme="Iconic"] {
+  /* page */
+  --page-bg: #0B0D12;
+  --page-texture: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 14px);
+  --page-texture-size: auto;
+  --hero-gradient: radial-gradient(circle at 78% 30%, rgba(226, 54, 54, 0.26), transparent 55%), radial-gradient(circle at 8% 92%, rgba(58, 123, 213, 0.2), transparent 50%);
+
+  /* surfaces */
+  --surface: #141821;
+  --surface-2: #1B2130;
+  --surface-3: #232B3D;
+  --border: #262E40;
+  --border-strong: #3A4560;
+  --overlay-bg: rgba(5, 6, 10, 0.72);
+
+  /* text */
+  --text: #F4F1EA;
+  --text-muted: #9AA3B5;
+  --text-faint: #6B7489;
+  --text-on-accent: #FFFFFF;
+
+  /* accents */
+  --accent: #E23636;
+  --accent-strong: #FF4B4B;
+  --accent-soft: rgba(226, 54, 54, 0.14);
+  --accent-2: #F2C14E;
+  --accent-2-soft: rgba(242, 193, 78, 0.14);
+  --accent-3: #3A7BD5;
+
+  /* type */
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-label: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --display-transform: uppercase;
+  --display-tracking: 0.02em;
+  --label-tracking: 0.14em;
+  --title-shadow: none;
+
+  /* shape & depth */
+  --radius: 6px;
+  --radius-lg: 10px;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-hover: 0 18px 44px rgba(226, 54, 54, 0.22);
+  --poster-filter: none;
+  --poster-overlay: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.78));
+  --frame-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 14px 30px rgba(0, 0, 0, 0.5);
+  --poster-texture: none;
+  --poster-texture-size: auto;
+  --poster-texture-blend: normal;
+  --hero-image-opacity: 0.32;
+
+  /* sidebar & topbar */
+  --sidebar-bg: #0E1118;
+  --sidebar-border: #1E2433;
+  --sidebar-text: #C9CFDB;
+  --sidebar-muted: #6B7489;
+  --sidebar-active-bg: rgba(226, 54, 54, 0.16);
+  --sidebar-active-text: #FFFFFF;
+  --topbar-bg: rgba(11, 13, 18, 0.84);
+
+  /* tree & flow lines */
+  --line: #2F3850;
+  --line-active: #E23636;
+  --check-bg: #0F131B;
+
+  /* priority chips */
+  --essential-chip-bg: rgba(226, 54, 54, 0.16);
+  --essential-chip-border: rgba(226, 54, 54, 0.55);
+  --essential-chip-text: #FF7A7A;
+  --recommended-chip-bg: rgba(242, 193, 78, 0.14);
+  --recommended-chip-border: rgba(242, 193, 78, 0.5);
+  --recommended-chip-text: #F2C14E;
+  --optional-chip-bg: rgba(154, 163, 181, 0.12);
+  --optional-chip-border: rgba(154, 163, 181, 0.4);
+  --optional-chip-text: #B7BFCE;
+
+  /* skeleton */
+  --skeleton-base: #1B2130;
+  --skeleton-highlight: #262E40;
+}
+
+/* RETRO — 1970s aged print: cream paper, halftone dots, offset shadows */
+:root[data-theme="Retro"] {
+  /* page */
+  --page-bg: #F1E4C8;
+  --page-texture: radial-gradient(rgba(59, 42, 30, 0.1) 1px, transparent 1.5px);
+  --page-texture-size: 9px 9px;
+  --hero-gradient: radial-gradient(circle at 80% 20%, rgba(233, 165, 59, 0.38), transparent 50%), radial-gradient(circle at 0% 100%, rgba(46, 125, 122, 0.2), transparent 45%);
+
+  /* surfaces */
+  --surface: #FBF3E1;
+  --surface-2: #F0E0BF;
+  --surface-3: #E6D1A6;
+  --border: #D3BC8E;
+  --border-strong: #3B2A1E;
+  --overlay-bg: rgba(43, 29, 20, 0.55);
+
+  /* text */
+  --text: #2B1D14;
+  --text-muted: #6E5A48;
+  --text-faint: #9A8670;
+  --text-on-accent: #FFF6E6;
+
+  /* accents */
+  --accent: #D9542B;
+  --accent-strong: #B8401C;
+  --accent-soft: rgba(217, 84, 43, 0.14);
+  --accent-2: #E9A53B;
+  --accent-2-soft: rgba(233, 165, 59, 0.22);
+  --accent-3: #2E7D7A;
+
+  /* type */
+  --font-display: "Shrikhand", "Georgia", serif;
+  --font-label: "Bebas Neue", "Arial Narrow", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --display-transform: none;
+  --display-tracking: 0.01em;
+  --label-tracking: 0.1em;
+  --title-shadow: 3px 3px 0 #E9A53B;
+
+  /* shape & depth */
+  --radius: 4px;
+  --radius-lg: 14px;
+  --shadow: 4px 4px 0 #3B2A1E;
+  --shadow-hover: 8px 8px 0 #3B2A1E;
+  --poster-filter: sepia(0.35) saturate(0.85) contrast(1.05);
+  --poster-overlay: linear-gradient(180deg, transparent 35%, rgba(43, 29, 20, 0.72));
+  --frame-shadow: 0 0 0 3px #FBF3E1, 0 0 0 5px #3B2A1E, 7px 7px 0 5px #3B2A1E;
+  --poster-texture: radial-gradient(rgba(59, 42, 30, 0.22) 0.8px, transparent 1.2px);
+  --poster-texture-size: 4px 4px;
+  --poster-texture-blend: multiply;
+  --hero-image-opacity: 0.22;
+
+  /* sidebar & topbar */
+  --sidebar-bg: #2B1D14;
+  --sidebar-border: #3B2A1E;
+  --sidebar-text: #F1E4C8;
+  --sidebar-muted: #B49A7A;
+  --sidebar-active-bg: #D9542B;
+  --sidebar-active-text: #FFF6E6;
+  --topbar-bg: rgba(241, 228, 200, 0.92);
+
+  /* tree & flow lines */
+  --line: #C9AF80;
+  --line-active: #D9542B;
+  --check-bg: #FFF9EC;
+
+  /* priority chips */
+  --essential-chip-bg: #F6C9B5;
+  --essential-chip-border: #D9542B;
+  --essential-chip-text: #8A2A0E;
+  --recommended-chip-bg: #F7DFAE;
+  --recommended-chip-border: #C98A1E;
+  --recommended-chip-text: #6E4A0E;
+  --optional-chip-bg: #D9E8E3;
+  --optional-chip-border: #2E7D7A;
+  --optional-chip-text: #1D4F4D;
+
+  /* skeleton */
+  --skeleton-base: #E6D1A6;
+  --skeleton-highlight: #F0E0BF;
+}
+
+/* NEON — 1980s geometric glow: grid floor, hot magenta, electric cyan */
+:root[data-theme="Neon"] {
+  /* page */
+  --page-bg: #0D0221;
+  --page-texture: linear-gradient(rgba(255, 42, 109, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(5, 217, 232, 0.06) 1px, transparent 1px);
+  --page-texture-size: 44px 44px;
+  --hero-gradient: linear-gradient(180deg, rgba(255, 42, 109, 0.2), transparent 60%), radial-gradient(circle at 70% 120%, rgba(5, 217, 232, 0.28), transparent 55%);
+
+  /* surfaces */
+  --surface: #160634;
+  --surface-2: #1F0B47;
+  --surface-3: #2A1160;
+  --border: #34186E;
+  --border-strong: #FF2A6D;
+  --overlay-bg: rgba(6, 1, 16, 0.75);
+
+  /* text */
+  --text: #F6F0FF;
+  --text-muted: #B6A6D9;
+  --text-faint: #7E6BA8;
+  --text-on-accent: #0D0221;
+
+  /* accents */
+  --accent: #FF2A6D;
+  --accent-strong: #FF5C8F;
+  --accent-soft: rgba(255, 42, 109, 0.15);
+  --accent-2: #05D9E8;
+  --accent-2-soft: rgba(5, 217, 232, 0.14);
+  --accent-3: #F9F871;
+
+  /* type */
+  --font-display: "Orbitron", "Arial Black", sans-serif;
+  --font-label: "Audiowide", "Arial", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --display-transform: uppercase;
+  --display-tracking: 0.06em;
+  --label-tracking: 0.16em;
+  --title-shadow: 0 0 12px rgba(255, 42, 109, 0.85), 0 0 32px rgba(255, 42, 109, 0.45);
+
+  /* shape & depth */
+  --radius: 2px;
+  --radius-lg: 4px;
+  --shadow: 0 0 0 1px rgba(255, 42, 109, 0.25), 0 0 24px rgba(255, 42, 109, 0.18);
+  --shadow-hover: 0 0 0 1px #05D9E8, 0 0 32px rgba(5, 217, 232, 0.38);
+  --poster-filter: saturate(1.25) contrast(1.05);
+  --poster-overlay: linear-gradient(180deg, transparent 35%, rgba(13, 2, 33, 0.85));
+  --frame-shadow: 0 0 0 2px #FF2A6D, 0 0 22px rgba(255, 42, 109, 0.5), 6px 6px 0 2px #05D9E8;
+  --poster-texture: repeating-linear-gradient(0deg, rgba(13, 2, 33, 0.22) 0 1px, transparent 1px 3px);
+  --poster-texture-size: auto;
+  --poster-texture-blend: normal;
+  --hero-image-opacity: 0.35;
+
+  /* sidebar & topbar */
+  --sidebar-bg: #0A011A;
+  --sidebar-border: #2A1160;
+  --sidebar-text: #D8CCF5;
+  --sidebar-muted: #7E6BA8;
+  --sidebar-active-bg: rgba(5, 217, 232, 0.12);
+  --sidebar-active-text: #05D9E8;
+  --topbar-bg: rgba(13, 2, 33, 0.85);
+
+  /* tree & flow lines */
+  --line: #3D1E80;
+  --line-active: #05D9E8;
+  --check-bg: #0D0221;
+
+  /* priority chips */
+  --essential-chip-bg: rgba(255, 42, 109, 0.15);
+  --essential-chip-border: #FF2A6D;
+  --essential-chip-text: #FF7BA5;
+  --recommended-chip-bg: rgba(5, 217, 232, 0.12);
+  --recommended-chip-border: #05D9E8;
+  --recommended-chip-text: #7FF3FB;
+  --optional-chip-bg: rgba(249, 248, 113, 0.08);
+  --optional-chip-border: rgba(249, 248, 113, 0.5);
+  --optional-chip-text: #F9F871;
+
+  /* skeleton */
+  --skeleton-base: #1F0B47;
+  --skeleton-highlight: #2A1160;
+}

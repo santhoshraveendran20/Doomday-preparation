@@ -1,0 +1,401 @@
+/* ------------------------------------------------------------------
+ * Watch flow — a vertical spine with numbered stops, phase markers and
+ * a dashed side branch for the X-Men detour.
+ * ------------------------------------------------------------------ */
+
+.syllabus-flow {
+  position: relative;
+  --flow-x: 28px;
+  --flow-indent: 80px;
+  --dot-size: 46px;
+}
+
+.syllabus-flow__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--flow-x) - 2px);
+  width: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.syllabus-flow__line-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 0%;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+}
+
+.syllabus-flow__list {
+  position: relative;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--large);
+  margin: 0;
+  padding: 0;
+}
+
+.syllabus-flow__branch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------------- stop ---------------- */
+.syllabus-flow__node,
+.syllabus-flow__finale {
+  position: relative;
+  padding-left: var(--flow-indent);
+}
+
+.syllabus-flow__dot {
+  position: absolute;
+  top: 30px;
+  left: calc(var(--flow-x) - var(--dot-size) / 2);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-size: var(--medium);
+  color: var(--text);
+  transition: background-color var(--speed) ease, border-color var(--speed) ease, color var(--speed) ease;
+}
+
+.syllabus-flow__node--watched .syllabus-flow__dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.syllabus-flow__card {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--large);
+  padding: var(--default);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  transition:
+    transform var(--speed) var(--ease-out),
+    box-shadow var(--speed) var(--ease-out),
+    border-color var(--speed) ease;
+}
+
+.syllabus-flow__card:hover {
+  transform: translateX(6px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-hover);
+}
+
+.syllabus-flow__node--watched .syllabus-flow__card {
+  border-color: var(--accent);
+  background: linear-gradient(90deg, var(--accent-soft), var(--surface) 45%);
+}
+
+.syllabus-flow__poster {
+  display: block;
+  width: 84px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.syllabus-flow__body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.syllabus-flow__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.syllabus-flow__year {
+  font-size: var(--small);
+  color: var(--text-muted);
+}
+
+.syllabus-flow__title {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-family: var(--font-display);
+  text-transform: var(--display-transform);
+  letter-spacing: var(--display-tracking);
+  font-size: var(--large-24);
+  line-height: 1.05;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.syllabus-flow__title:hover {
+  color: var(--accent);
+}
+
+.syllabus-flow__why {
+  color: var(--text-muted);
+  font-size: var(--default);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.syllabus-flow__check {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 var(--xxsmall);
+}
+
+.syllabus-flow__check-label {
+  font-family: var(--font-label);
+  font-size: var(--extra-small);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--text-muted);
+}
+
+/* ---------------- phase marker ---------------- */
+.syllabus-flow__marker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--large) 0 0 var(--flow-indent);
+}
+
+.syllabus-flow__marker-diamond {
+  position: absolute;
+  left: calc(var(--flow-x) - 13px);
+  top: calc(var(--large) + 8px);
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  transform: rotate(45deg);
+  background: var(--accent-2);
+  border: 4px solid var(--page-bg);
+}
+
+.syllabus-flow__marker-saga {
+  font-family: var(--font-label);
+  font-size: var(--small);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--accent);
+}
+
+.syllabus-flow__marker-title {
+  font-family: var(--font-display);
+  text-transform: var(--display-transform);
+  letter-spacing: var(--display-tracking);
+  font-size: var(--large-32);
+  text-shadow: var(--title-shadow);
+  line-height: 1.05;
+}
+
+.syllabus-flow__marker-title em {
+  font-style: normal;
+  font-family: var(--font-label);
+  font-size: var(--medium);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-shadow: none;
+  margin-left: var(--xxsmall);
+}
+
+/* ---------------- side branch ---------------- */
+.syllabus-flow__branch {
+  position: relative;
+  margin-left: var(--flow-indent);
+  padding: var(--large) var(--large) var(--large) 0;
+  border: 2px dashed var(--accent-3);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--accent-3) 7%, transparent);
+}
+
+/* branch line inside the dashed box */
+.syllabus-flow__branch-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--large);
+}
+
+.syllabus-flow__branch-list::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--flow-x) - 1px);
+  width: 2px;
+  background: var(--accent-3);
+  opacity: 0.6;
+}
+
+.syllabus-flow__branch .syllabus-flow__dot {
+  border-color: var(--accent-3);
+}
+
+.syllabus-flow__branch .syllabus-flow__node--watched .syllabus-flow__dot {
+  background: var(--accent-3);
+  border-color: var(--accent-3);
+}
+
+.syllabus-flow__branch-head,
+.syllabus-flow__branch-foot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: var(--large);
+  color: var(--accent-3);
+}
+
+.syllabus-flow__branch-head {
+  margin-bottom: var(--large);
+}
+
+.syllabus-flow__branch-foot {
+  margin-top: var(--large);
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  font-size: var(--small);
+}
+
+.syllabus-flow__branch-head span {
+  display: flex;
+  flex-direction: column;
+  color: var(--text-muted);
+  font-size: var(--small);
+}
+
+.syllabus-flow__branch-head strong {
+  font-family: var(--font-label);
+  font-weight: var(--font-regular);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  font-size: var(--normal);
+  color: var(--accent-3);
+}
+
+/* connectors from the main spine out to the branch and back */
+.syllabus-flow__branch-head::before,
+.syllabus-flow__branch-foot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: calc(var(--flow-indent) - var(--flow-x) + 2px);
+  border-top: 2px dashed var(--accent-3);
+}
+
+/* ---------------- finale ---------------- */
+.syllabus-flow__dot--finale {
+  top: 50%;
+  margin-top: calc(var(--dot-size) / -2);
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: var(--page-bg);
+  font-size: var(--large-24);
+}
+
+.syllabus-flow__finale-card {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: var(--large-24);
+  align-items: center;
+  padding: var(--large);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--hero-gradient), var(--surface);
+  box-shadow: var(--shadow-hover);
+}
+
+.syllabus-flow__finale-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--default);
+}
+
+.syllabus-flow__finale-title {
+  font-family: var(--font-display);
+  text-transform: var(--display-transform);
+  letter-spacing: var(--display-tracking);
+  text-shadow: var(--title-shadow);
+  font-size: clamp(var(--large-24), 4vw, var(--xl-40));
+}
+
+/* ---------------- responsive ---------------- */
+@media (max-width: 760px) {
+  .syllabus-flow {
+    --flow-x: 18px;
+    --flow-indent: 48px;
+    --dot-size: 34px;
+  }
+
+  .syllabus-flow__dot {
+    font-size: var(--default);
+  }
+
+  .syllabus-flow__card {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: var(--default);
+  }
+
+  .syllabus-flow__poster {
+    width: 60px;
+  }
+
+  .syllabus-flow__check {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .syllabus-flow__title {
+    font-size: var(--large);
+  }
+
+  .syllabus-flow__marker-title {
+    font-size: var(--large-24);
+  }
+
+  .syllabus-flow__marker-title em {
+    display: block;
+    margin-left: 0;
+  }
+
+  .syllabus-flow__branch {
+    padding-right: var(--xxsmall);
+  }
+
+  .syllabus-flow__finale-card {
+    grid-template-columns: 1fr;
+  }
+
+  .syllabus-flow__finale-art {
+    max-width: 140px;
+  }
+}

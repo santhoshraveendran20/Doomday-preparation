@@ -1,0 +1,31 @@
+.main-container {
+  min-height: 100vh;
+}
+
+.main-column {
+  margin-left: var(--current-sidebar-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left var(--speed) var(--ease-out);
+}
+
+.main-section {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.main-footer {
+  padding: var(--large-24) var(--page-gutter);
+  border-top: 1px solid var(--border);
+  color: var(--text-faint);
+  font-size: var(--small);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .main-column {
+    margin-left: 0;
+  }
+}

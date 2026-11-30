@@ -1,0 +1,64 @@
+/* text reveal */
+.text-reveal {
+  display: block;
+}
+
+.text-reveal__word {
+  display: inline-block;
+  white-space: nowrap;
+  /* keeps letters clipped while they rise, with room for descenders */
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: top;
+}
+
+.text-reveal__word:not(:last-child) {
+  margin-right: 0.24em;
+}
+
+.text-reveal__char {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* tilt card */
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  --tilt-x: 50%;
+  --tilt-y: 50%;
+}
+
+.tilt-card__sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--tilt-x) var(--tilt-y), rgba(255, 255, 255, 0.16), transparent 55%);
+  opacity: 0;
+  transition: opacity var(--speed) ease;
+}
+
+.tilt-card:hover .tilt-card__sheen {
+  opacity: 1;
+}
+
+/* scroll progress */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  pointer-events: none;
+}
+
+.scroll-progress__bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}

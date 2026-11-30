@@ -1,0 +1,125 @@
+.poster {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  isolation: isolate;
+  flex-shrink: 0;
+}
+
+/* Gallery Edition frame — each theme defines its own badge border */
+.poster--card,
+.poster--large,
+.poster--portrait {
+  box-shadow: var(--frame-shadow);
+}
+
+.poster--thumb {
+  width: 38px;
+  height: 57px;
+  border-radius: 4px;
+}
+
+.poster--card,
+.poster--large {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+}
+
+.poster--portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+}
+
+.poster--banner,
+.poster--wide {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+}
+
+.poster__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  filter: var(--poster-filter);
+  transition: transform var(--speed-slow) var(--ease-out), filter var(--speed) ease;
+}
+
+/* Theme texture on top of the art: halftone (Retro), scanlines (Neon) */
+.poster__texture {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: var(--poster-texture);
+  background-size: var(--poster-texture-size);
+  mix-blend-mode: var(--poster-texture-blend);
+}
+
+.poster__art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--poster-b) 30%, transparent), transparent 62%),
+    linear-gradient(150deg, color-mix(in srgb, var(--poster-a) 85%, #000000) 0%, color-mix(in srgb, var(--poster-c) 80%, #000000) 100%);
+}
+
+.poster__rays {
+  position: absolute;
+  inset: -40%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.07) 0deg 6deg, transparent 6deg 18deg);
+  opacity: 0.8;
+}
+
+.poster__emblem {
+  position: relative;
+  width: 58%;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+}
+
+.poster--thumb .poster__emblem {
+  width: 80%;
+}
+
+.poster--banner .poster__emblem,
+.poster--wide .poster__emblem {
+  width: 30%;
+}
+
+.poster--thumb .poster__rays,
+.poster--thumb .poster__texture {
+  display: none;
+}
+
+.poster__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--large-24) var(--default) var(--default);
+  background: var(--poster-overlay);
+  color: #FFFFFF;
+}
+
+.poster__label {
+  font-family: var(--font-label);
+  font-size: var(--small);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.poster__title {
+  font-family: var(--font-display);
+  text-transform: var(--display-transform);
+  letter-spacing: var(--display-tracking);
+  font-size: var(--large);
+  line-height: 1.05;
+}

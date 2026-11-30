@@ -1,0 +1,178 @@
+/* ------------------------------------------------------------------
+ * App-wide pieces used by several features: buttons, headings, crumbs.
+ * Everything is prefixed `app-` so it never collides with a feature.
+ * ------------------------------------------------------------------ */
+
+.app-display {
+  font-family: var(--font-display);
+  text-transform: var(--display-transform);
+  letter-spacing: var(--display-tracking);
+  text-shadow: var(--title-shadow);
+  font-weight: var(--font-regular);
+}
+
+.app-label {
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  font-size: var(--small);
+  color: var(--text-muted);
+}
+
+.app-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--xxsmall);
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  font-size: var(--default);
+  color: var(--accent);
+}
+
+.app-eyebrow::before {
+  content: "";
+  width: var(--large-24);
+  height: 2px;
+  background: currentColor;
+}
+
+.app-section-title {
+  font-family: var(--font-display);
+  text-transform: var(--display-transform);
+  letter-spacing: var(--display-tracking);
+  text-shadow: var(--title-shadow);
+  font-weight: var(--font-regular);
+  font-size: clamp(var(--large-2), 4vw, var(--xl-40));
+}
+
+.app-section-lead {
+  color: var(--text-muted);
+  font-size: var(--normal);
+  max-width: 640px;
+  margin-top: var(--xxsmall);
+}
+
+/* buttons */
+.app-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--xxsmall);
+  min-height: 42px;
+  padding: 0 var(--large);
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  font-family: var(--font-label);
+  font-size: var(--normal);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  cursor: pointer;
+  transition:
+    transform var(--speed-fast) var(--ease-out),
+    box-shadow var(--speed-fast) var(--ease-out),
+    background-color var(--speed-fast) ease,
+    color var(--speed-fast) ease;
+  white-space: nowrap;
+}
+
+.app-btn:hover {
+  transform: translateY(-2px);
+}
+
+.app-btn:active {
+  transform: translateY(0);
+}
+
+.app-btn--primary {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  box-shadow: var(--shadow);
+}
+
+.app-btn--primary:hover {
+  background: var(--accent-strong);
+  color: var(--text-on-accent);
+  box-shadow: var(--shadow-hover);
+}
+
+.app-btn--ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.app-btn--ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.app-btn--small {
+  min-height: 34px;
+  padding: 0 var(--default);
+  font-size: var(--default);
+}
+
+.app-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* breadcrumb (crumbs come from router handles) */
+.breadcrumb-link {
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  font-size: var(--default);
+  color: var(--text);
+}
+
+.breadcrumb-link:hover {
+  color: var(--accent);
+}
+
+/* visually hidden but readable by screen readers */
+.app-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* thin progress bar used across pages; width is set inline (runtime value) */
+.app-progress {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.app-progress__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width var(--speed-slow) var(--ease-out);
+}
+
+/* reactstrap offcanvas / modal theming */
+.offcanvas-backdrop.show,
+.modal-backdrop.show {
+  background: var(--overlay-bg);
+  opacity: 1;
+}
+
+.modal-content {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}

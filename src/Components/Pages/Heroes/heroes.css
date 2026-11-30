@@ -1,0 +1,324 @@
+.heroes-container {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--xl-40) var(--page-gutter) var(--xxl-large);
+}
+
+.heroes-header {
+  margin-bottom: var(--large-32);
+}
+
+.heroes-header__title {
+  font-size: clamp(var(--xl-40), 6.4vw, 92px);
+  line-height: 0.95;
+  margin: var(--default) 0;
+}
+
+/* filters */
+.heroes-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--xxsmall);
+  margin-bottom: var(--xl-40);
+}
+
+.heroes-filters__chip {
+  height: 38px;
+  padding: 0 var(--large);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-label);
+  font-size: var(--default);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color var(--speed-fast) ease, color var(--speed-fast) ease;
+}
+
+.heroes-filters__chip:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+html[data-theme] .heroes-filters__chip--active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-on-accent);
+}
+
+/* team sections */
+.heroes-team {
+  margin-bottom: var(--xxl-large);
+}
+
+.heroes-team__head {
+  display: flex;
+  align-items: center;
+  gap: var(--default);
+  margin-bottom: var(--large);
+  padding-bottom: var(--default);
+  border-bottom: 2px solid var(--border);
+}
+
+.heroes-team__title {
+  font-family: var(--font-display);
+  text-transform: var(--display-transform);
+  letter-spacing: var(--display-tracking);
+  text-shadow: var(--title-shadow);
+  font-size: clamp(var(--large-2), 3.4vw, var(--xl-40));
+}
+
+.heroes-team__count {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 var(--xxsmall);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-label);
+  font-size: var(--normal);
+}
+
+.heroes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--large);
+  perspective: 1000px;
+}
+
+/* card */
+.heroes-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: box-shadow var(--speed) ease, border-color var(--speed) ease;
+}
+
+.heroes-card:hover,
+.heroes-card:focus-visible {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-hover);
+}
+
+.heroes-card .poster {
+  border-radius: 0;
+}
+
+.heroes-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--default);
+}
+
+.heroes-card__name {
+  font-family: var(--font-display);
+  text-transform: var(--display-transform);
+  letter-spacing: var(--display-tracking);
+  font-size: var(--large-1);
+  line-height: 1.05;
+}
+
+.heroes-card__actor {
+  font-size: var(--small);
+  color: var(--text-muted);
+}
+
+.heroes-card__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--xxsmall);
+  margin-top: var(--xxsmall);
+}
+
+.heroes-card__count {
+  font-family: var(--font-label);
+  font-size: var(--small);
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.heroes-card__bar {
+  flex: 1;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.heroes-card__fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width var(--speed-slow) var(--ease-out);
+}
+
+/* ---------------- hero modal ---------------- */
+.heroes-detail__content {
+  overflow: hidden;
+}
+
+.heroes-detail {
+  position: relative;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+}
+
+.heroes-detail__close {
+  position: absolute;
+  top: var(--default);
+  right: var(--default);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  cursor: pointer;
+  transition: transform var(--speed-fast) var(--ease-out);
+}
+
+.heroes-detail__close:hover {
+  transform: rotate(90deg);
+  border-color: var(--accent);
+}
+
+.heroes-detail__portrait .poster {
+  height: 100%;
+  border-radius: 0;
+  aspect-ratio: auto;
+  min-height: 360px;
+}
+
+.heroes-detail__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--xxsmall);
+  padding: var(--large-32) var(--large-24);
+}
+
+.heroes-detail__team {
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  font-size: var(--small);
+  color: var(--accent);
+}
+
+.heroes-detail__name {
+  font-family: var(--font-display);
+  text-transform: var(--display-transform);
+  letter-spacing: var(--display-tracking);
+  text-shadow: var(--title-shadow);
+  font-size: clamp(var(--large-32), 4vw, var(--xl-40));
+  line-height: 1;
+  padding-right: var(--xl-40);
+}
+
+.heroes-detail__real {
+  color: var(--text-muted);
+}
+
+.heroes-detail__real strong {
+  color: var(--text);
+}
+
+.heroes-detail__briefing {
+  margin: var(--xxsmall) 0 var(--default);
+  font-size: var(--normal);
+}
+
+.heroes-detail__list-head {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.heroes-detail__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.heroes-detail__item {
+  display: flex;
+  align-items: center;
+  gap: var(--default);
+  padding: var(--xxsmall) 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.heroes-detail__item-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.heroes-detail__item-title {
+  font-weight: var(--font-semibold);
+}
+
+.heroes-detail__item--watched .heroes-detail__item-title {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--accent);
+}
+
+.heroes-detail__item-year {
+  font-size: var(--small);
+  color: var(--text-muted);
+}
+
+.heroes-detail__item-link {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+}
+
+.heroes-detail__item-link:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .heroes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--default);
+  }
+
+  .heroes-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .heroes-detail__portrait .poster {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .heroes-detail__body {
+    padding: var(--large) var(--default);
+  }
+
+  .heroes-detail__item .priority-chip {
+    display: none;
+  }
+}

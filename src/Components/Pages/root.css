@@ -1,0 +1,155 @@
+/* ------------------------------------------------------------------
+ * Design tokens shared by every theme. Theme colors live in index.css.
+ * ------------------------------------------------------------------ */
+
+:root {
+  /* size scale — feature CSS uses these names, not raw px */
+  --xxxl-large: 100px;
+  --xxl-large: 60px;
+  --xl-40: 40px;
+  --large-32: 32px;
+  --extra-large: 30px;
+  --large-2: 28px;
+  --large-24: 24px;
+  --large-1: 22px;
+  --large: 20px;
+  --medium: 18px;
+  --normal: 16px;
+  --default: 14px;
+  --small: 12px;
+  --extra-small: 10px;
+  --xxsmall: 8px;
+
+  /* font weights */
+  --font-light: 300;
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+
+  /* layout */
+  --sidebar-width: 264px;
+  --sidebar-collapsed-width: 84px;
+  --current-sidebar-width: var(--sidebar-width);
+  --topbar-height: 68px;
+  --page-gutter: 40px;
+  --page-max: 1320px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --speed-fast: 160ms;
+  --speed: 280ms;
+  --speed-slow: 520ms;
+
+  --radius-pill: 999px;
+}
+
+/* ------------------------------------------------------------------
+ * Reset
+ * ------------------------------------------------------------------ */
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--default);
+  scroll-behavior: auto;
+}
+
+/* `html[data-theme] body` outranks Bootstrap's plain `body` rule. */
+html[data-theme] body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--default);
+  line-height: 1.55;
+  color: var(--text);
+  background-color: var(--page-bg);
+  background-image: var(--page-texture);
+  background-size: var(--page-texture-size);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--speed) ease, color var(--speed) ease;
+}
+
+html[data-theme] h1,
+html[data-theme] h2,
+html[data-theme] h3,
+html[data-theme] h4,
+html[data-theme] h5,
+html[data-theme] h6 {
+  margin: 0;
+  color: inherit;
+  line-height: 1.1;
+}
+
+html[data-theme] p {
+  margin: 0;
+}
+
+html[data-theme] a {
+  color: inherit;
+  text-decoration: none;
+}
+
+html[data-theme] button {
+  font-family: inherit;
+  color: inherit;
+}
+
+html[data-theme] ul,
+html[data-theme] ol {
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--page-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--page-bg);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --page-gutter: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

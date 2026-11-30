@@ -1,0 +1,140 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--default);
+  height: var(--topbar-height);
+  padding: 0 var(--page-gutter);
+  background: var(--topbar-bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.topbar__left,
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--default);
+  min-width: 0;
+}
+
+.topbar__menu {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.topbar__crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.topbar__crumb-root {
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  font-size: var(--default);
+  color: var(--text-muted);
+}
+
+.topbar__crumb-sep {
+  color: var(--text-faint);
+}
+
+.topbar__watched {
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: var(--default);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.topbar__watched strong {
+  color: var(--accent);
+  font-weight: var(--font-regular);
+}
+
+/* theme switcher — each button previews its own theme's type */
+.topbar__themes {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.topbar__theme {
+  height: 32px;
+  padding: 0 var(--default);
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--default);
+  cursor: pointer;
+  transition: background-color var(--speed-fast) ease, color var(--speed-fast) ease;
+}
+
+.topbar__theme--iconic {
+  font-family: "Anton", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.topbar__theme--retro {
+  font-family: "Shrikhand", serif;
+}
+
+.topbar__theme--neon {
+  font-family: "Orbitron", sans-serif;
+  font-weight: var(--font-bold);
+  text-transform: uppercase;
+  font-size: var(--small);
+  letter-spacing: 0.08em;
+}
+
+.topbar__theme:hover {
+  color: var(--text);
+}
+
+html[data-theme] .topbar__theme--active {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+@media (max-width: 900px) {
+  .topbar__menu {
+    display: grid;
+  }
+
+  .topbar__crumb-root,
+  .topbar__crumb-sep {
+    display: none;
+  }
+
+  .topbar__watched {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar__crumbs {
+    display: none;
+  }
+
+  .topbar__theme {
+    padding: 0 10px;
+  }
+}

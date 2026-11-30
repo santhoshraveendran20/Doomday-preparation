@@ -1,0 +1,45 @@
+.seal-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.seal-logo__outer {
+  fill: var(--accent);
+}
+
+.seal-logo__rule {
+  fill: none;
+  stroke: var(--text-on-accent);
+  stroke-width: 1.5;
+  opacity: 0.85;
+}
+
+.seal-logo__ring-text {
+  fill: var(--text-on-accent);
+  font-family: var(--font-label);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.seal-logo__core {
+  fill: var(--sidebar-bg);
+}
+
+.seal-logo__monogram {
+  fill: var(--accent);
+  font-family: var(--font-display);
+  font-size: 36px;
+}
+
+.seal-logo__face {
+  filter: var(--poster-filter);
+}
+
+.seal-logo__core-ring {
+  fill: none;
+  stroke: var(--text-on-accent);
+  stroke-width: 2;
+}

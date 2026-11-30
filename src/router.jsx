@@ -1,0 +1,104 @@
+import {
+  createBrowserRouter,
+  NavLink,
+  Outlet,
+  ScrollRestoration,
+  useRouteError,
+} from "react-router-dom";
+import concat from "lodash/concat";
+import Dashboard from "./Components/Pages/Dashboard/Dashboard";
+import Syllabus from "./Components/Pages/Syllabus/Syllabus";
+import Heroes from "./Components/Pages/Heroes/Heroes";
+import Doomsday from "./Components/Pages/Doomsday/Doomsday";
+import NotFound from "./Components/Pages/ErrorPages/NotFound/NotFound";
+
+const DashBoardRouter = [
+  {
+    path: "/",
+    handle: {
+      crumb: () => (
+        <NavLink to="/" className="breadcrumb-link">
+          Mission Briefing
+        </NavLink>
+      ),
+      activeMenuId: "dashboard",
+    },
+    children: [{ index: true, element: <Dashboard /> }],
+  },
+];
+
+const SyllabusRouter = [
+  {
+    path: "/syllabus",
+    handle: {
+      crumb: () => (
+        <NavLink to="/syllabus" className="breadcrumb-link">
+          Watch Syllabus
+        </NavLink>
+      ),
+      activeMenuId: "syllabus",
+    },
+    children: [{ index: true, element: <Syllabus /> }],
+  },
+];
+
+const HeroesRouter = [
+  {
+    path: "/heroes",
+    handle: {
+      crumb: () => (
+        <NavLink to="/heroes" className="breadcrumb-link">
+          Hero Roster
+        </NavLink>
+      ),
+      activeMenuId: "heroes",
+    },
+    children: [{ index: true, element: <Heroes /> }],
+  },
+];
+
+const DoomsdayRouter = [
+  {
+    path: "/doomsday",
+    handle: {
+      crumb: () => (
+        <NavLink to="/doomsday" className="breadcrumb-link">
+          Avengers: Doomsday
+        </NavLink>
+      ),
+      activeMenuId: "doomsday",
+    },
+    children: [{ index: true, element: <Doomsday /> }],
+  },
+];
+
+// The root route only restores scroll position between pages.
+function RootRoute() {
+  return (
+    <>
+      <ScrollRestoration />
+      <Outlet />
+    </>
+  );
+}
+
+export const router = createBrowserRouter(
+  [
+    {
+      element: <RootRoute />,
+      errorElement: <ErrorBoundary />,
+      children: concat(DashBoardRouter, SyllabusRouter, HeroesRouter, DoomsdayRouter, [
+        { path: "*", element: <NotFound /> },
+      ]),
+    },
+  ],
+  { basename: "/" },
+);
+
+function ErrorBoundary() {
+  const error = useRouteError();
+  console.error(error);
+  return <NotFound />;
+}
+
+export default router;
