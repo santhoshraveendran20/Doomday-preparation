@@ -5,7 +5,14 @@
  * [title, kind]. A section without groups lists its titles directly.
  * Ids are built from the section, group and title, so the order of the
  * lists can change without losing anyone's ticks.
+ *
+ * Artwork: a title that is also in common/mockdata.js borrows that movie's
+ * poster, year, runtime and director. Every other title takes its poster
+ * and one-line description from watchlistPosters.js.
  */
+import { movies } from "../../common/mockdata";
+import { formatRuntime } from "../../common/format";
+import { WATCHLIST_POSTERS } from "./watchlistPosters";
 
 export const KIND_LABELS = {
   movie: "Film",
@@ -277,6 +284,33 @@ const slug = (text) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+// "Loki — Season 1" and "Loki – Season 1" should match, so compare loosely.
+const normalize = (text) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+
+const MOVIES_BY_TITLE = {};
+movies.forEach((movie) => {
+  MOVIES_BY_TITLE[normalize(movie.title)] = movie;
+});
+
+// Poster, palette, emblem and the grey line under the title.
+function artworkFor(id, title) {
+  const movie = MOVIES_BY_TITLE[normalize(title)];
+  if (movie) {
+    return {
+      poster: movie.poster,
+      palette: movie.palette,
+      emblem: movie.emblem,
+      meta: [movie.year, formatRuntime(movie.runtime, movie.type), movie.director].filter(Boolean).join(" · "),
+    };
+  }
+  const extra = WATCHLIST_POSTERS[id] || {};
+  return { poster: extra.poster || null, meta: extra.about || "" };
+}
+
 // Turns SECTIONS into { tree, itemsById } in the shape the tree renders.
 function build() {
   const itemsById = {};
@@ -286,7 +320,7 @@ function build() {
       const [title, kind] = Array.isArray(entry) ? entry : [entry, "movie"];
       const id = `${prefix}--${slug(title)}`;
       counter.value += 1;
-      itemsById[id] = { id, title, kind, order: counter.value };
+      itemsById[id] = { id, title, kind, order: counter.value, ...artworkFor(id, title) };
       return id;
     });
 

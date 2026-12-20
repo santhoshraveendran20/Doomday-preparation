@@ -7,11 +7,6 @@
   margin-top: var(--large-24);
 }
 
-/* leaves have no poster, so they sit a little tighter */
-.watchlist-leaf {
-  min-height: 52px;
-}
-
 .watchlist-leaf .syllabus-tree__movie-title {
   white-space: normal;
 }

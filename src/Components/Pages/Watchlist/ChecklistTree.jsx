@@ -1,5 +1,6 @@
 import { ChevronRight, Info } from "lucide-react";
 import TriCheckbox from "../../common/TriCheckbox";
+import Poster from "../../common/Poster";
 import ScrollReveal from "../../Animations/ScrollReveal";
 import { KIND_LABELS } from "./watchlistData";
 
@@ -37,8 +38,13 @@ function ChecklistLeaf({ item, depth, checked, onToggleItem }) {
           tabIndex={-1}
         >
           <span className="syllabus-tree__order">{String(item.order).padStart(2, "0")}</span>
+          <Poster
+            item={item}
+            size="thumb"
+          />
           <span className="syllabus-tree__movie-text">
             <span className="syllabus-tree__movie-title">{item.title}</span>
+            {item.meta && <span className="syllabus-tree__movie-meta">{item.meta}</span>}
           </span>
         </button>
 
