@@ -1,0 +1,56 @@
+/*
+ * The watchlist reuses the syllabus header, toolbar and tree styles
+ * (../Syllabus/syllabus.css). Only what's new lives here.
+ */
+
+.watchlist-content {
+  margin-top: var(--large-24);
+}
+
+/* leaves have no poster, so they sit a little tighter */
+.watchlist-leaf {
+  min-height: 52px;
+}
+
+.watchlist-leaf .syllabus-tree__movie-title {
+  white-space: normal;
+}
+
+/* section / phase notes, e.g. the Ant-Man and the Wasp credit scene tip */
+.watchlist-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--xxsmall);
+  margin: var(--xxsmall) var(--large) var(--xxsmall) 0;
+  padding-top: var(--xxsmall);
+  padding-bottom: var(--xxsmall);
+  font-size: var(--small);
+  color: var(--text-muted);
+}
+
+.watchlist-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+/* kind chips: films stay neutral, the rest borrow the priority colours */
+.watchlist-kind--series {
+  background: var(--recommended-chip-bg);
+  border-color: var(--recommended-chip-border);
+  color: var(--recommended-chip-text);
+}
+
+.watchlist-kind--animated,
+.watchlist-kind--special,
+.watchlist-kind--short {
+  background: var(--optional-chip-bg);
+  border-color: var(--optional-chip-border);
+  color: var(--optional-chip-text);
+}
+
+@media (max-width: 575px) {
+  .watchlist-leaf .syllabus-tree__chips {
+    display: none;
+  }
+}

@@ -1,4 +1,4 @@
-import { LayoutDashboard, ListTree, Users, Skull, Trophy } from "lucide-react";
+import { LayoutDashboard, ListTree, ListChecks, Users, Skull, Trophy } from "lucide-react";
 
 export const SidebarData = [
   {
@@ -14,6 +14,13 @@ export const SidebarData = [
     icon: ListTree,
     link: "/syllabus",
     caption: "Tree, flow & checklist",
+  },
+  {
+    navItem: "Complete Watchlist",
+    id: "watchlist",
+    icon: ListChecks,
+    link: "/watchlist",
+    caption: "Every Marvel title, ticked off",
   },
   {
     navItem: "Hero Roster",

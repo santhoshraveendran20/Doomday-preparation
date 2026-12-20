@@ -8,6 +8,7 @@ import {
 import concat from "lodash/concat";
 import Dashboard from "./Components/Pages/Dashboard/Dashboard";
 import Syllabus from "./Components/Pages/Syllabus/Syllabus";
+import Watchlist from "./Components/Pages/Watchlist/Watchlist";
 import Heroes from "./Components/Pages/Heroes/Heroes";
 import Doomsday from "./Components/Pages/Doomsday/Doomsday";
 import NotFound from "./Components/Pages/ErrorPages/NotFound/NotFound";
@@ -43,6 +44,21 @@ const SyllabusRouter = [
       activeMenuId: "syllabus",
     },
     children: [{ index: true, element: <Syllabus /> }],
+  },
+];
+
+const WatchlistRouter = [
+  {
+    path: "/watchlist",
+    handle: {
+      crumb: () => (
+        <NavLink to="/watchlist" className="breadcrumb-link">
+          Complete Watchlist
+        </NavLink>
+      ),
+      activeMenuId: "watchlist",
+    },
+    children: [{ index: true, element: <Watchlist /> }],
   },
 ];
 
@@ -118,7 +134,7 @@ export const router = createBrowserRouter(
         // Private: everything else needs a signed-in user.
         {
           element: <RequireAuth />,
-          children: concat(DashBoardRouter, SyllabusRouter, HeroesRouter, DoomsdayRouter, LeaderboardRouter, [
+          children: concat(DashBoardRouter, SyllabusRouter, WatchlistRouter, HeroesRouter, DoomsdayRouter, LeaderboardRouter, [
             { path: "*", element: <NotFound /> },
           ]),
         },
